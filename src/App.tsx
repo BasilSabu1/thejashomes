@@ -24,7 +24,7 @@ const App: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       alert('Thank you for your inquiry! We will contact you within 24 hours.');
@@ -61,7 +61,7 @@ const App: React.FC = () => {
               <div className="brand-tagline">Vastu Designed Realty</div>
             </div>
           </div>
-          
+
           <div className="navbar-menu">
             <a href="tel:+917559013399" className="btn btn-outline">📞 Call Now</a>
             <a href="https://wa.me/917559013399" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">💬 WhatsApp</a>
@@ -75,7 +75,7 @@ const App: React.FC = () => {
           <div className="hero-image"></div>
           <div className="hero-overlay"></div>
         </div>
-        
+
         <div className="container">
           <div className="hero-content">
             <div className="hero-left">
@@ -84,13 +84,12 @@ const App: React.FC = () => {
 
               {/* Main Headline */}
               <h1 className="hero-title">
-                Where Dreams{' '}
-                <span className="highlight">Take Shape</span>
+                A home with your character;{' '}
+                <span className="highlight"> Built just for you</span>
               </h1>
 
               <p className="hero-subtitle">
-                Modern living spaces designed for contemporary lifestyles in the heart of Kochi. Experience luxury living with Vastu-compliant homes.
-              </p>
+                With well over two decades of experience, Thejas Homes is your right partner to make your dream home a reality.              </p>
 
               {/* Features */}
               <div className="features">
@@ -159,7 +158,7 @@ const App: React.FC = () => {
                         className="form-input"
                       />
                     </div>
-                    
+
                     <div className="form-group">
                       <label className="form-label">Phone Number *</label>
                       <input
@@ -224,18 +223,30 @@ const App: React.FC = () => {
         </div>
       </section>
 
+
+
+      {/* About Section */}
+      <section className="about-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">We help you create a safe haven for your family</h2>
+            <p className="section-subtitle">Our uncompromising quality and inclusive process ensure your home is built just the way you envisioned it. Thejas Homes is a well-established and reputable developer in Kerala, specializing in homes that respect both modern aesthetics and traditional values. We integrate Vastu-compliant design principles to foster peace, harmony, and a nurturing ambience in every space.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Property Showcase */}
       <section className="property-showcase">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Featured Properties</h2>
-            <p className="section-subtitle">Discover our premium collection of Vastu-compliant homes</p>
+            <h2 className="section-title">MoonLight Villa</h2>
+            {/* <p className="section-subtitle">Discover our premium collection of Vastu-compliant homes</p> */}
           </div>
-          
+
           <div className="property-grid">
             <div className="property-card">
               <div className="property-image">
-                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80" alt="Modern Villa Exterior" />
+                <img src="villa1.jpg" />
                 <div className="property-badge">3 BHK</div>
               </div>
               <div className="property-content">
@@ -252,7 +263,7 @@ const App: React.FC = () => {
 
             <div className="property-card">
               <div className="property-image">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="Modern Villa Interior" />
+                <img src="villa2.jpg" />
                 <div className="property-badge">Premium</div>
               </div>
               <div className="property-content">
@@ -269,8 +280,8 @@ const App: React.FC = () => {
 
             <div className="property-card">
               <div className="property-image">
-                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Villa Living Room" />
-                <div className="property-badge">Ready</div>
+              <img src="villa3.jpg" />
+              <div className="property-badge">Ready</div>
               </div>
               <div className="property-content">
                 <h3 className="property-title">Ready Villa - Type C</h3>
@@ -291,42 +302,42 @@ const App: React.FC = () => {
       <section className="amenities-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">World-Class Amenities</h2>
-            <p className="section-subtitle">Experience luxury living with premium facilities</p>
+            <h2 className="section-title">Our Values / Vastu Philosophy</h2>
+            <p className="section-subtitle">Vastu Shastra isn’t just about layouts or measurements—it’s about creating positivity, balance, and wellness in your home. Thejas Homes leads the way in Vastu-compliant homes that enhance convenience, utility, and spiritual well-being.</p>
           </div>
-          
+
           <div className="amenities-grid">
             <div className="amenity-card">
               <div className="amenity-image">
-                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Swimming Pool" />
+              <img src="villa5.jpg" />
               </div>
-              <h3 className="amenity-title">Swimming Pool</h3>
-              <p className="amenity-description">Olympic-size pool with modern filtration system</p>
+              {/* <h3 className="amenity-title">Swimming Pool</h3>
+              <p className="amenity-description">Olympic-size pool with modern filtration system</p> */}
             </div>
 
             <div className="amenity-card">
               <div className="amenity-image">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Gymnasium" />
+              <img src="villa4.jpg" />
               </div>
-              <h3 className="amenity-title">Fitness Center</h3>
-              <p className="amenity-description">State-of-the-art gym with modern equipment</p>
+              {/* <h3 className="amenity-title">Fitness Center</h3>
+              <p className="amenity-description">State-of-the-art gym with modern equipment</p> */}
             </div>
 
             <div className="amenity-card">
               <div className="amenity-image">
-                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80" alt="Children Playground" />
+              <img src="villa6.jpg" />
               </div>
-              <h3 className="amenity-title">Kids Play Area</h3>
-              <p className="amenity-description">Safe and fun playground for children</p>
+              {/* <h3 className="amenity-title">Kids Play Area</h3>
+              <p className="amenity-description">Safe and fun playground for children</p> */}
             </div>
 
-            <div className="amenity-card">
+            {/* <div className="amenity-card">
               <div className="amenity-image">
                 <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Garden Park" />
               </div>
               <h3 className="amenity-title">Landscaped Gardens</h3>
               <p className="amenity-description">Beautifully designed green spaces and walking paths</p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -338,18 +349,18 @@ const App: React.FC = () => {
             <h2 className="section-title">What Our Customers Say</h2>
             <p className="section-subtitle">Real experiences from happy homeowners</p>
           </div>
-          
+
           <div className="testimonials-grid">
             <div className="testimonial-card">
               <div className="testimonial-content">
                 <div className="stars">⭐⭐⭐⭐⭐</div>
                 <p className="testimonial-text">
-                  "The Vastu-compliant design and modern amenities make this the perfect home. The construction quality is exceptional."
+                  "This company is the best! I've had several companies quote, and Thejas was always the most reasonable. I appreciate all the hard work put into my project - I'd definitely recommend them."
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
-                    <h4 className="author-name">Rajesh Kumar</h4>
-                    <p className="author-title">Business Owner</p>
+                    <h4 className="author-name">Dr. Johny Cyriac</h4>
+                    {/* <p className="author-title">Doctor</p> */}
                   </div>
                 </div>
               </div>
@@ -359,12 +370,12 @@ const App: React.FC = () => {
               <div className="testimonial-content">
                 <div className="stars">⭐⭐⭐⭐⭐</div>
                 <p className="testimonial-text">
-                  "Excellent location near Lakeshore Hospital. The gated community provides security and peace of mind for our family."
+                  "Overall I am happy with the service. My home was completed quickly and professionally. The site was clean and ready."
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
-                    <h4 className="author-name">Priya Menon</h4>
-                    <p className="author-title">Software Engineer</p>
+                    <h4 className="author-name">Abhilash V</h4>
+                    {/* <p className="author-title">Homeowner</p> */}
                   </div>
                 </div>
               </div>
@@ -374,12 +385,12 @@ const App: React.FC = () => {
               <div className="testimonial-content">
                 <div className="stars">⭐⭐⭐⭐⭐</div>
                 <p className="testimonial-text">
-                  "The customer service was outstanding. They helped us through every step of the buying process with transparency."
+                  "Thejas Homes offers great customer service. They guided me through all aspects - building construction, roof choice, material selections – and made the whole journey smooth."
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
-                    <h4 className="author-name">Dr. Suresh Nair</h4>
-                    <p className="author-title">Doctor</p>
+                    <h4 className="author-name">Iqbal O M</h4>
+                    {/* <p className="author-title">Homeowner</p> */}
                   </div>
                 </div>
               </div>
@@ -394,12 +405,12 @@ const App: React.FC = () => {
           <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beautiful Home Exterior" />
           <div className="cta-overlay"></div>
         </div>
-        
+
         <div className="container">
           <div className="cta-content">
             <h2 className="cta-title">Ready to Make This Your Home?</h2>
             <p className="cta-subtitle">
-              Join 100+ happy families who have already made Thejus Homes their dream destination. 
+              Join 100+ happy families who have already made Thejus Homes their dream destination.
               Schedule a site visit today and experience luxury living firsthand.
             </p>
             <div className="cta-buttons">
@@ -869,7 +880,7 @@ const App: React.FC = () => {
         /* Section Headers */
         .section-header {
           text-align: center;
-          margin-bottom: 60px;
+          margin-bottom: 0px;
         }
 
         .section-title {
@@ -885,11 +896,40 @@ const App: React.FC = () => {
           max-width: 600px;
           margin: 0 auto;
           line-height: 1.6;
+          text-align: center;
+         
+        }
+
+        /* About Section */
+        .about-section {
+          padding: 80px 0 40px 0;
+          background: white;
+        }
+
+        .about-section .section-header {
+          text-align: center;
+          margin-bottom: 0;
+        }
+
+        .about-section .section-title {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 700;
+          color: #2c5530;
+          margin-bottom: 24px;
+        }
+
+        .about-section .section-subtitle {
+          font-size: 1.1rem;
+          color: #666;
+          max-width: 800px;
+          margin: 0 auto;
+          line-height: 1.7;
+          text-align: center;
         }
 
         /* Property Showcase */
         .property-showcase {
-          padding: 100px 0;
+          padding: 40px 0 100px 0;
           background: #f8f9fa;
         }
 
@@ -984,6 +1024,28 @@ const App: React.FC = () => {
         .amenities-section {
           padding: 100px 0;
           background: white;
+        }
+
+        .amenities-section .section-header {
+          text-align: center;
+          margin-bottom: 60px;
+        }
+
+        .amenities-section .section-title {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 700;
+          color: #2c5530;
+          margin-bottom: 24px;
+        }
+
+        .amenities-section .section-subtitle {
+          font-size: 1.1rem;
+          color: #666;
+          max-width: 100%;
+          margin: 0 auto;
+          line-height: 1.7;
+          text-align: center;
+          padding: 0 20px;
         }
 
         .amenities-grid {
@@ -1289,6 +1351,16 @@ const App: React.FC = () => {
             gap: 30px;
           }
 
+          .amenities-section .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+          }
+
+          .amenities-section .section-subtitle {
+            font-size: 1rem;
+            padding: 0 10px;
+          }
+
           .testimonials-grid {
             grid-template-columns: 1fr;
             gap: 30px;
@@ -1351,11 +1423,26 @@ const App: React.FC = () => {
           }
 
           /* New sections mobile */
+          .about-section {
+            padding: 60px 0 30px 0;
+          }
+
+          .about-section .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+          }
+
+          .about-section .section-subtitle {
+            font-size: 1rem;
+            max-width: 100%;
+            padding: 0 20px;
+          }
+          
           .property-showcase,
           .amenities-section,
           .testimonials-section,
           .cta-section {
-            padding: 60px 0;
+            padding: 30px 0 60px 0;
           }
 
           .section-header {
@@ -1373,6 +1460,16 @@ const App: React.FC = () => {
           .amenities-grid {
             grid-template-columns: 1fr;
             gap: 24px;
+          }
+
+          .amenities-section .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+          }
+
+          .amenities-section .section-subtitle {
+            font-size: 0.95rem;
+            padding: 0 16px;
           }
 
           .amenity-image {
