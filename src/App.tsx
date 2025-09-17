@@ -1,465 +1,29 @@
-import React, { useState, useEffect } from 'react';
-
-interface FormData {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const App: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      alert('Thank you for your inquiry! We will contact you within 24 hours.');
-      setFormData({ name: '', email: '', phone: '', message: '' });
-      setIsSubmitting(false);
-    }, 1500);
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const navbar = document.querySelector('.navbar');
-      if (navbar) {
-        if (window.scrollY > 50) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="app">
-      {/* Navigation */}
-      <nav className="navbar">
-        <div className="navbar-container">
-          <div className="navbar-brand">
-            <div className="brand-logo">TH</div>
-            <div className="brand-text">
-              <div className="brand-name">Thejus Homes</div>
-              <div className="brand-tagline">Vastu Designed Realty</div>
-            </div>
-          </div>
-
-          <div className="navbar-menu">
-            <a href="tel:+917559013399" className="btn btn-outline">📞 Call Now</a>
-            <a href="https://wa.me/917559013399" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">💬 WhatsApp</a>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-bg">
-          <div className="hero-image"></div>
-          <div className="hero-overlay"></div>
-        </div>
-
-        <div className="container">
-          <div className="hero-content">
-            <div className="hero-left">
-              {/* Location Badge */}
-              <div className="location-badge">📍 KOCHI • PANANGAD</div>
-
-              {/* Main Headline */}
-              <h1 className="hero-title">
-                A home with your character;{' '}
-                <span className="highlight"> Built just for you</span>
-              </h1>
-
-              <p className="hero-subtitle">
-                With well over two decades of experience, Thejas Homes is your right partner to make your dream home a reality.              </p>
-
-              {/* Features */}
-              <div className="features">
-                <div className="feature-item">
-                  <div className="feature-icon">3</div>
-                  <div className="feature-label">BHK Villas</div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-icon">🏘️</div>
-                  <div className="feature-label">Gated Community</div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-icon">✓</div>
-                  <div className="feature-label">Ready to Move</div>
-                </div>
-              </div>
-
-              {/* Price Range */}
-              <div className="price-card">
-                <div className="price-content">
-                  <div className="price-info">
-                    <div className="price-label">Starting from</div>
-                    <div className="price-range">
-                      <span className="price-main">₹89L</span>
-                      <span className="price-to">to ₹1.4Cr</span>
-                    </div>
-                  </div>
-                  <div className="status-indicator"></div>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="contact-info">
-                <div className="contact-address">
-                  <span className="contact-icon">📍</span>
-                  <span>Panangad, Near Lakeshore Hospital, Maradu</span>
-                </div>
-                <div className="contact-phones">
-                  <a href="tel:+917559013399" className="phone-link">📞 +91 75590 13399</a>
-                  <a href="tel:+919895402060" className="phone-link">📞 +91 98954 02060</a>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-right">
-              {/* Lead Capture Form */}
-              <div className="form-card">
-                <div className="form-header">
-                  <h3 className="form-title">Get Your Dream Home</h3>
-                  <p className="form-subtitle">
-                    Fill out the form below and our expert will contact you within 24 hours
-                  </p>
-                </div>
-
-                <form className="contact-form" onSubmit={handleSubmit}>
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label className="form-label">Full Name *</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        placeholder="Enter your full name"
-                        className="form-input"
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label className="form-label">Phone Number *</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        required
-                        placeholder="+91 XXXXX XXXXX"
-                        className="form-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">Email Address *</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      placeholder="your.email@example.com"
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">Your Requirements</label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      rows={4}
-                      placeholder="Tell us about your requirements, budget, preferred location, etc."
-                      className="form-input form-textarea"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className={`submit-btn ${isSubmitting ? 'loading' : ''}`}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <span className="spinner"></span>
-                        Sending...
-                      </>
-                    ) : (
-                      '🏠 Get Free Consultation'
-                    )}
-                  </button>
-
-                  <div className="form-footer">
-                    🔒 Your information is 100% secure and confidential
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* About Section */}
-      <section className="about-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">We help you create a safe haven for your family</h2>
-            <p className="section-subtitle">Our uncompromising quality and inclusive process ensure your home is built just the way you envisioned it. Thejas Homes is a well-established and reputable developer in Kerala, specializing in homes that respect both modern aesthetics and traditional values. We integrate Vastu-compliant design principles to foster peace, harmony, and a nurturing ambience in every space.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Property Showcase */}
-      <section className="property-showcase">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">MoonLight Villa</h2>
-            {/* <p className="section-subtitle">Discover our premium collection of Vastu-compliant homes</p> */}
-          </div>
-
-          <div className="property-grid">
-            <div className="property-card">
-              <div className="property-image">
-                <img src="villa1.jpg" />
-                <div className="property-badge">3 BHK</div>
-              </div>
-              <div className="property-content">
-                <h3 className="property-title">Luxury Villa - Type A</h3>
-                <p className="property-location">📍 Panangad, Kochi</p>
-                <div className="property-features">
-                  <span className="feature">🏠 3 BHK</span>
-                  <span className="feature">🚗 2 Parking</span>
-                  <span className="feature">🌳 Garden</span>
-                </div>
-                <div className="property-price">₹89L - ₹1.1Cr</div>
-              </div>
-            </div>
-
-            <div className="property-card">
-              <div className="property-image">
-                <img src="villa2.jpg" />
-                <div className="property-badge">Premium</div>
-              </div>
-              <div className="property-content">
-                <h3 className="property-title">Premium Villa - Type B</h3>
-                <p className="property-location">📍 Panangad, Kochi</p>
-                <div className="property-features">
-                  <span className="feature">🏠 3 BHK</span>
-                  <span className="feature">🚗 2 Parking</span>
-                  <span className="feature">🏊 Pool</span>
-                </div>
-                <div className="property-price">₹1.1Cr - ₹1.4Cr</div>
-              </div>
-            </div>
-
-            <div className="property-card">
-              <div className="property-image">
-              <img src="villa3.jpg" />
-              <div className="property-badge">Ready</div>
-              </div>
-              <div className="property-content">
-                <h3 className="property-title">Ready Villa - Type C</h3>
-                <p className="property-location">📍 Panangad, Kochi</p>
-                <div className="property-features">
-                  <span className="feature">🏠 3 BHK</span>
-                  <span className="feature">🚗 2 Parking</span>
-                  <span className="feature">🌿 Vastu</span>
-                </div>
-                <div className="property-price">₹95L - ₹1.2Cr</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Amenities Section */}
-      <section className="amenities-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Our Values / Vastu Philosophy</h2>
-            <p className="section-subtitle">Vastu Shastra isn’t just about layouts or measurements—it’s about creating positivity, balance, and wellness in your home. Thejas Homes leads the way in Vastu-compliant homes that enhance convenience, utility, and spiritual well-being.</p>
-          </div>
-
-          <div className="amenities-grid">
-            <div className="amenity-card">
-              <div className="amenity-image">
-              <img src="villa5.jpg" />
-              </div>
-              {/* <h3 className="amenity-title">Swimming Pool</h3>
-              <p className="amenity-description">Olympic-size pool with modern filtration system</p> */}
-            </div>
-
-            <div className="amenity-card">
-              <div className="amenity-image">
-              <img src="villa4.jpg" />
-              </div>
-              {/* <h3 className="amenity-title">Fitness Center</h3>
-              <p className="amenity-description">State-of-the-art gym with modern equipment</p> */}
-            </div>
-
-            <div className="amenity-card">
-              <div className="amenity-image">
-              <img src="villa6.jpg" />
-              </div>
-              {/* <h3 className="amenity-title">Kids Play Area</h3>
-              <p className="amenity-description">Safe and fun playground for children</p> */}
-            </div>
-
-            {/* <div className="amenity-card">
-              <div className="amenity-image">
-                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Garden Park" />
-              </div>
-              <h3 className="amenity-title">Landscaped Gardens</h3>
-              <p className="amenity-description">Beautifully designed green spaces and walking paths</p>
-            </div> */}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="testimonials-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">What Our Customers Say</h2>
-            <p className="section-subtitle">Real experiences from happy homeowners</p>
-          </div>
-
-          <div className="testimonials-grid">
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <div className="stars">⭐⭐⭐⭐⭐</div>
-                <p className="testimonial-text">
-                  "This company is the best! I've had several companies quote, and Thejas was always the most reasonable. I appreciate all the hard work put into my project - I'd definitely recommend them."
-                </p>
-                <div className="testimonial-author">
-                  <div className="author-info">
-                    <h4 className="author-name">Dr. Johny Cyriac</h4>
-                    {/* <p className="author-title">Doctor</p> */}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <div className="stars">⭐⭐⭐⭐⭐</div>
-                <p className="testimonial-text">
-                  "Overall I am happy with the service. My home was completed quickly and professionally. The site was clean and ready."
-                </p>
-                <div className="testimonial-author">
-                  <div className="author-info">
-                    <h4 className="author-name">Abhilash V</h4>
-                    {/* <p className="author-title">Homeowner</p> */}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <div className="stars">⭐⭐⭐⭐⭐</div>
-                <p className="testimonial-text">
-                  "Thejas Homes offers great customer service. They guided me through all aspects - building construction, roof choice, material selections – and made the whole journey smooth."
-                </p>
-                <div className="testimonial-author">
-                  <div className="author-info">
-                    <h4 className="author-name">Iqbal O M</h4>
-                    {/* <p className="author-title">Homeowner</p> */}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Enhanced CTA Section */}
-      <section className="cta-section">
-        <div className="cta-bg">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beautiful Home Exterior" />
-          <div className="cta-overlay"></div>
-        </div>
-
-        <div className="container">
-          <div className="cta-content">
-            <h2 className="cta-title">Ready to Make This Your Home?</h2>
-            <p className="cta-subtitle">
-              Join 100+ happy families who have already made Thejus Homes their dream destination.
-              Schedule a site visit today and experience luxury living firsthand.
-            </p>
-            <div className="cta-buttons">
-              <a href="tel:+917559013399" className="btn btn-primary">📞 Call Now</a>
-              <a href="https://wa.me/917559013399" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">💬 WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="trust-section">
-        <div className="container">
-          <div className="trust-grid">
-            <div className="trust-item">
-              <div className="trust-number">10+</div>
-              <div className="trust-label">Years Experience</div>
-            </div>
-            <div className="trust-item">
-              <div className="trust-number">100+</div>
-              <div className="trust-label">Happy Families</div>
-            </div>
-            <div className="trust-item">
-              <div className="trust-number">50+</div>
-              <div className="trust-label">Projects Completed</div>
-            </div>
-            <div className="trust-item">
-              <div className="trust-number">24/7</div>
-              <div className="trust-label">Customer Support</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="container">
-          <p>© 2025 Thejus Homes - Vastu Designed Realty. All rights reserved.</p>
-        </div>
-      </footer>
-
-      {/* Floating WhatsApp Button */}
-      <div className="whatsapp-float">
-        <a href="https://wa.me/917559013399" target="_blank" rel="noopener noreferrer" className="whatsapp-btn">
-          💬
-        </a>
+    <Router>
+      <div className="app">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+        </Routes>
       </div>
 
-      <style >{`
+      <style>{`
         * {
           margin: 0;
           padding: 0;
@@ -484,23 +48,21 @@ const App: React.FC = () => {
           top: 0;
           left: 0;
           right: 0;
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(10px);
-          border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+          background: #121d31; /* deep navy like screenshot */
+          border-bottom: 4px solid #f2a61a; /* gold accent line */
           z-index: 1000;
-          transition: all 0.3s ease;
+          transition: background 0.3s ease;
         }
 
         .navbar.scrolled {
-          background: rgba(255, 255, 255, 0.98);
-          box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+          background: #16233c;
         }
 
         .navbar-container {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 15px 20px;
+          padding: 18px 20px; /* subtle vertical padding like screenshot */
           max-width: 1200px;
           margin: 0 auto;
         }
@@ -514,18 +76,24 @@ const App: React.FC = () => {
         .brand-logo {
           width: 40px;
           height: 40px;
-          background: linear-gradient(135deg, #2c5530, #4a7c59);
+          background: linear-gradient(135deg, #1A233B, #2C3E50);
           border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
+          color: #FFC107;
           font-weight: bold;
           font-size: 18px;
         }
 
+        .brand-image {
+          height: 56px; /* closer to screenshot visual size */
+          width: auto;
+          display: block;
+        }
+
         .brand-name {
-          color: #2c5530;
+          color: #1A233B;
           font-size: 20px;
           font-weight: 700;
         }
@@ -537,7 +105,7 @@ const App: React.FC = () => {
 
         .navbar-menu {
           display: flex;
-          gap: 12px;
+          gap: 20px;
         }
 
         .btn {
@@ -556,13 +124,16 @@ const App: React.FC = () => {
 
         .btn-outline {
           background: transparent;
-          color: #2c5530;
-          border: 2px solid #2c5530;
+          color: #f2a61a;
+          border: 2px solid #f2a61a; /* gold outline like active menu */
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: 700;
         }
 
         .btn-outline:hover {
-          background: #2c5530;
-          color: white;
+          background: #f2a61a;
+          color: #121d31;
         }
 
         .btn-whatsapp {
@@ -578,7 +149,7 @@ const App: React.FC = () => {
         /* Hero Section */
         .hero {
           min-height: 100vh;
-          background: linear-gradient(135deg, #f8fffe 0%, #e8f5e8 100%);
+          background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
           padding-top: 100px;
           position: relative;
           overflow: hidden;
@@ -605,15 +176,6 @@ const App: React.FC = () => {
           background-repeat: no-repeat;
         }
 
-        .hero-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(135deg, rgba(44, 85, 48, 0.7) 0%, rgba(74, 124, 89, 0.5) 100%);
-        }
-
         .hero-content {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -625,14 +187,15 @@ const App: React.FC = () => {
         }
 
         .location-badge {
-          background: rgba(44, 85, 48, 0.1);
-          color: #2c5530;
-          border: 1px solid rgba(44, 85, 48, 0.2);
+          background: rgba(26, 35, 59, 0.1);
+          color: #1A233B;
+          border: 1px solid rgba(26, 35, 59, 0.2);
           padding: 8px 16px;
           border-radius: 20px;
           font-size: 14px;
           font-weight: 500;
           margin-bottom: 24px;
+          margin-top:30px;
           display: inline-block;
         }
 
@@ -641,12 +204,12 @@ const App: React.FC = () => {
           font-weight: 700;
           line-height: 1.2;
           margin-bottom: 24px;
-          color: white;
+          color: #1A233B;
           text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .highlight {
-          background: linear-gradient(135deg, #2c5530, #4a7c59);
+          background: linear-gradient(135deg, #FFC107, #FFD700);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -654,7 +217,7 @@ const App: React.FC = () => {
 
         .hero-subtitle {
           font-size: 1.25rem;
-          color: rgba(255, 255, 255, 0.9);
+          color: #1A233B;
           margin-bottom: 40px;
           line-height: 1.6;
           text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -674,12 +237,12 @@ const App: React.FC = () => {
         .feature-icon {
           width: 60px;
           height: 60px;
-          background: linear-gradient(135deg, #2c5530, #4a7c59);
+          background: linear-gradient(135deg, #1A233B, #2C3E50);
           border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
+          color: #FFC107;
           font-size: 24px;
           font-weight: bold;
           margin: 0 auto 8px;
@@ -691,9 +254,9 @@ const App: React.FC = () => {
         }
 
         .price-card {
-          background: rgba(255, 255, 255, 0.8);
+          background: rgba(255, 255, 255, 0.9);
           backdrop-filter: blur(10px);
-          border: 1px solid rgba(44, 85, 48, 0.1);
+          border: 1px solid rgba(26, 35, 59, 0.1);
           border-radius: 16px;
           padding: 24px;
           margin-bottom: 32px;
@@ -720,7 +283,7 @@ const App: React.FC = () => {
         .price-main {
           font-size: 28px;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
         }
 
         .price-to {
@@ -755,7 +318,7 @@ const App: React.FC = () => {
         }
 
         .phone-link {
-          color: #2c5530;
+          color: #1A233B;
           text-decoration: none;
           font-weight: 500;
           font-size: 16px;
@@ -782,7 +345,7 @@ const App: React.FC = () => {
         .form-title {
           font-size: 28px;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 8px;
         }
 
@@ -821,8 +384,8 @@ const App: React.FC = () => {
 
         .form-input:focus {
           outline: none;
-          border-color: #2c5530;
-          box-shadow: 0 0 0 4px rgba(44, 85, 48, 0.1);
+          border-color: #1A233B;
+          box-shadow: 0 0 0 4px rgba(26, 35, 59, 0.1);
         }
 
         .form-textarea {
@@ -832,7 +395,7 @@ const App: React.FC = () => {
 
         .submit-btn {
           width: 100%;
-          background: linear-gradient(135deg, #2c5530, #4a7c59);
+          background: linear-gradient(135deg, #1A233B, #2C3E50);
           color: white;
           border: none;
           padding: 16px;
@@ -849,7 +412,7 @@ const App: React.FC = () => {
 
         .submit-btn:hover:not(:disabled) {
           transform: translateY(-2px);
-          box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+          box-shadow: 0 8px 25px rgba(26, 35, 59, 0.3);
         }
 
         .submit-btn:disabled {
@@ -886,7 +449,7 @@ const App: React.FC = () => {
         .section-title {
           font-size: clamp(2rem, 4vw, 3rem);
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 16px;
         }
 
@@ -897,7 +460,6 @@ const App: React.FC = () => {
           margin: 0 auto;
           line-height: 1.6;
           text-align: center;
-         
         }
 
         /* About Section */
@@ -914,7 +476,7 @@ const App: React.FC = () => {
         .about-section .section-title {
           font-size: clamp(2rem, 4vw, 3rem);
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 24px;
         }
 
@@ -973,8 +535,8 @@ const App: React.FC = () => {
           position: absolute;
           top: 16px;
           right: 16px;
-          background: #2c5530;
-          color: white;
+          background: #1A233B;
+          color: #FFC107;
           padding: 6px 12px;
           border-radius: 20px;
           font-size: 12px;
@@ -988,7 +550,7 @@ const App: React.FC = () => {
         .property-title {
           font-size: 1.5rem;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 8px;
         }
 
@@ -1006,8 +568,8 @@ const App: React.FC = () => {
         }
 
         .feature {
-          background: #f0f8f0;
-          color: #2c5530;
+          background: rgba(26, 35, 59, 0.1);
+          color: #1A233B;
           padding: 4px 8px;
           border-radius: 12px;
           font-size: 12px;
@@ -1017,7 +579,7 @@ const App: React.FC = () => {
         .property-price {
           font-size: 1.25rem;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
         }
 
         /* Amenities Section */
@@ -1034,7 +596,7 @@ const App: React.FC = () => {
         .amenities-section .section-title {
           font-size: clamp(2rem, 4vw, 3rem);
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 24px;
         }
 
@@ -1084,7 +646,7 @@ const App: React.FC = () => {
         .amenity-title {
           font-size: 1.25rem;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 12px;
         }
 
@@ -1139,7 +701,7 @@ const App: React.FC = () => {
         .author-name {
           font-size: 1.1rem;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 4px;
         }
 
@@ -1176,7 +738,7 @@ const App: React.FC = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: linear-gradient(135deg, rgba(44, 85, 48, 0.8) 0%, rgba(74, 124, 89, 0.6) 100%);
+          background: linear-gradient(135deg, rgba(26, 35, 59, 0.8) 0%, rgba(44, 62, 80, 0.6) 100%);
         }
 
         .cta-content {
@@ -1211,7 +773,7 @@ const App: React.FC = () => {
 
         .btn-primary {
           background: white;
-          color: #2c5530;
+          color: #1A233B;
           border: 2px solid white;
         }
 
@@ -1236,7 +798,7 @@ const App: React.FC = () => {
         .trust-number {
           font-size: 2.5rem;
           font-weight: 700;
-          color: #2c5530;
+          color: #1A233B;
           margin-bottom: 8px;
         }
 
@@ -1247,7 +809,7 @@ const App: React.FC = () => {
 
         /* Footer */
         .footer {
-          background: #2c5530;
+          background: #1A233B;
           color: white;
           padding: 32px 0;
           text-align: center;
@@ -1494,7 +1056,7 @@ const App: React.FC = () => {
           }
         }
       `}</style>
-    </div>
+    </Router>
   );
 };
 
