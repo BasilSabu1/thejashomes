@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../components/api_config/axios.ts';
 import { API_URLS } from '../components/api_config/api_urls.ts';
 

@@ -28,6 +28,7 @@ const Dashboard: React.FC = () => {
     has_prev: false
   });
   const navigate = useNavigate();
+  console.log(user);
   
   const columns = [
     { key: 'id', label: 'ID' },
@@ -184,7 +185,7 @@ const Dashboard: React.FC = () => {
       }
 
       // Prepare data for Excel export
-      const excelData = allData.map((row, index) => {
+      const excelData = allData.map((row) => {
         const exportRow: any = {};
         
         columns.forEach((col) => {
