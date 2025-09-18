@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../components/api_config/axios';
 import { API_URLS } from '../components/api_config/api_urls';
+import * as XLSX from 'xlsx';
 
 interface PaginationData {
   current_page: number;
@@ -16,6 +17,7 @@ const Dashboard: React.FC = () => {
   const [user, setUser] = useState({ email: '', loginTime: '' });
   const [data, setData] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isExporting, setIsExporting] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [pagination, setPagination] = useState<PaginationData>({
     current_page: 1,
@@ -43,6 +45,22 @@ const Dashboard: React.FC = () => {
     return date.toLocaleString('en-IN', {
       year: 'numeric',
       month: 'short',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+  };
+
+  // Function to format date for Excel export
+  const formatDateForExcel = (value: unknown): string => {
+    if (!value) return '';
+    const date = new Date(String(value));
+    if (isNaN(date.getTime())) return String(value);
+    return date.toLocaleString('en-IN', {
+      year: 'numeric',
+      month: '2-digit',
       day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
@@ -106,6 +124,124 @@ const Dashboard: React.FC = () => {
       setData([]);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  // Function to fetch all data for export
+  const fetchAllDataForExport = async (): Promise<any[]> => {
+    const isLogin = localStorage.getItem('isLogin');
+    if (!isLogin || isLogin !== 'true') return [];
+
+    try {
+      // Fetch all data by using a large per_page value or making multiple requests
+      // Option 1: Try to get all data in one request
+      const response = await axiosInstance.get(`${API_URLS.FORM.GET_FORM}?page=1&per_page=10000`);
+      
+      if (response.data && response.data.data) {
+        return response.data.data;
+      }
+      
+      // Option 2: If the above doesn't work, fetch all pages
+      const allData: any[] = [];
+      let currentPage = 1;
+      let hasMore = true;
+      
+      while (hasMore) {
+        const pageResponse = await axiosInstance.get(`${API_URLS.FORM.GET_FORM}?page=${currentPage}&per_page=100`);
+        
+        if (pageResponse.data && pageResponse.data.data) {
+          allData.push(...pageResponse.data.data);
+          
+          const paginationData = pageResponse.data.pagination || {};
+          hasMore = paginationData.has_next || false;
+          currentPage++;
+        } else {
+          hasMore = false;
+        }
+        
+        // Safety check to prevent infinite loop
+        if (currentPage > 100) break;
+      }
+      
+      return allData;
+    } catch (err) {
+      console.error('Error fetching data for export:', err);
+      return [];
+    }
+  };
+
+  // Function to export data to Excel
+  const exportToExcel = async () => {
+    try {
+      setIsExporting(true);
+      
+      // Fetch all data
+      const allData = await fetchAllDataForExport();
+      
+      if (allData.length === 0) {
+        alert('No data available to export');
+        return;
+      }
+
+      // Prepare data for Excel export
+      const excelData = allData.map((row, index) => {
+        const exportRow: any = {};
+        
+        columns.forEach((col) => {
+          const key = col.key as unknown as string;
+          let value = (row as any)?.[key] ?? 
+                     (key === 'createdat' ? (row as any)?.['createdAt'] : 
+                      key === 'updatedat' ? (row as any)?.['updatedAt'] : undefined);
+          
+          // Format dates properly for Excel
+          if (key === 'createdat' || key === 'updatedat') {
+            exportRow[col.label] = formatDateForExcel(value);
+          } else if (value == null) {
+            exportRow[col.label] = '';
+          } else if (typeof value === 'object') {
+            exportRow[col.label] = JSON.stringify(value);
+          } else {
+            exportRow[col.label] = String(value);
+          }
+        });
+        
+        return exportRow;
+      });
+
+      // Create workbook and worksheet
+      const workbook = XLSX.utils.book_new();
+      const worksheet = XLSX.utils.json_to_sheet(excelData);
+
+      // Auto-size columns
+      const colWidths = columns.map(col => {
+        const maxLength = Math.max(
+          col.label.length,
+          ...excelData.map(row => String(row[col.label] || '').length)
+        );
+        return { wch: Math.min(maxLength + 2, 50) }; // Max width of 50 characters
+      });
+      worksheet['!cols'] = colWidths;
+
+      // Add worksheet to workbook
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Leads Data');
+
+      // Generate filename with current date
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0]; // YYYY-MM-DD format
+      const timeStr = now.toTimeString().split(' ')[0].replace(/:/g, '-'); // HH-MM-SS format
+      const filename = `leads_export_${dateStr}_${timeStr}.xlsx`;
+
+      // Save file
+      XLSX.writeFile(workbook, filename);
+      
+      // Show success message
+      alert(`Data exported successfully! Downloaded as ${filename}`);
+      
+    } catch (error) {
+      console.error('Error exporting to Excel:', error);
+      alert('Failed to export data. Please try again.');
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -218,7 +354,16 @@ const Dashboard: React.FC = () => {
         <div className="container">
           <div className="dashboard-header">
             <h2>Leads Management</h2>
-          
+            {/* Export Button */}
+            <div className="export-section">
+              <button 
+                onClick={exportToExcel} 
+                disabled={isExporting || isLoading}
+                className="export-btn"
+              >
+                {isExporting ? 'Exporting...' : 'Export to Excel'}
+              </button>
+            </div>
           </div>
 
           <div className="data-section">
@@ -386,6 +531,36 @@ const Dashboard: React.FC = () => {
         .dashboard-header p {
           font-size: 1.2rem;
           color: #666;
+        }
+
+        .export-section {
+          margin-top: 16px;
+        }
+
+        .export-btn {
+          background: #28a745;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .export-btn:hover:not(:disabled) {
+          background: #218838;
+          transform: translateY(-1px);
+        }
+
+        .export-btn:disabled {
+          background: #6c757d;
+          cursor: not-allowed;
+          transform: none;
         }
 
         .total-records {
